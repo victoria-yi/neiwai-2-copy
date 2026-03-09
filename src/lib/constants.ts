@@ -27,7 +27,7 @@ export const navLinks = {
     { label: 'Briefs', href: '/briefs' },
     { label: 'Leggings', href: '/leggings' },
   ],
-  right: [],
+  right: [] as { label: string; href: string }[],
 } as const;
 
 export const megaMenuData = {
