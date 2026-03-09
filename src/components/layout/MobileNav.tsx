@@ -129,7 +129,12 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
                                             <Link
                                               href={subLink.href}
                                               onClick={onClose}
-                                              className="font-body text-[15px] text-stone hover:text-cream transition-colors duration-300"
+                                              className={`font-body text-[15px] transition-colors duration-300 ${
+                                                subLink.label === 'Shop All Bras'
+                                                  ? 'hover:opacity-80'
+                                                  : 'text-stone hover:text-cream'
+                                              }`}
+                                              {...(subLink.label === 'Shop All Bras' && { style: { color: '#C25835' } })}
                                             >
                                               {subLink.label}
                                             </Link>
@@ -169,13 +174,26 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
                     Sale
                   </Link>
                 </motion.li>
+                <motion.li
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.12 + (navLinks.left.length + 1) * 0.05, duration: 0.4 }}
+                >
+                  <Link
+                    href="/our-world"
+                    onClick={onClose}
+                    className="block py-4 font-display text-[28px] font-light text-cream tracking-wide hover:text-blush transition-colors duration-300"
+                  >
+                    About
+                  </Link>
+                </motion.li>
                 {navLinks.right.map((link, index) => {
                   return (
                     <motion.li
                       key={link.label}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.15 + (navLinks.left.length + 1 + index) * 0.05, duration: 0.4 }}
+                      transition={{ delay: 0.15 + (navLinks.left.length + 2 + index) * 0.05, duration: 0.4 }}
                     >
                       <Link
                         href={link.href}

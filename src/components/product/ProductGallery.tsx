@@ -66,14 +66,14 @@ export default function ProductGallery({ product, selectedColor }: ProductGaller
           className="flex-shrink-0 w-8 h-8 flex items-center justify-center text-ink hover:text-accent transition-colors duration-300 disabled:opacity-30 disabled:cursor-not-allowed"
           aria-label="Scroll thumbnails left"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
             <path d="M12 16l-6-6 6-6" />
           </svg>
         </button>
 
         <div
           ref={scrollRef}
-          className="flex-1 overflow-x-auto overflow-y-hidden scroll-smooth scrollbar-hide flex gap-3 py-1"
+          className="flex-1 min-w-0 overflow-x-auto overflow-y-hidden scroll-smooth scrollbar-hide flex justify-center gap-3 py-1"
         >
           {thumbnails.map((img, index) => (
             <button
@@ -104,7 +104,7 @@ export default function ProductGallery({ product, selectedColor }: ProductGaller
           className="flex-shrink-0 w-8 h-8 flex items-center justify-center text-ink hover:text-accent transition-colors duration-300 disabled:opacity-30 disabled:cursor-not-allowed"
           aria-label="Scroll thumbnails right"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
             <path d="M8 4l6 6-6 6" />
           </svg>
         </button>

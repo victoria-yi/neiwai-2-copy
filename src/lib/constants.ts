@@ -27,9 +27,7 @@ export const navLinks = {
     { label: 'Briefs', href: '/briefs' },
     { label: 'Leggings', href: '/leggings' },
   ],
-  right: [
-    { label: 'Our World', href: '/our-world' },
-  ],
+  right: [],
 } as const;
 
 export const megaMenuData = {
@@ -57,14 +55,7 @@ export const megaMenuData = {
           { label: 'Strapless & Bandeau', href: '/bras?filter=strapless' },
           { label: 'Natural Fiber', href: '/bras?filter=natural-fiber' },
           { label: 'Deep V & Push-Up', href: '/bras?filter=deep-v' },
-        ],
-      },
-      {
-        title: 'The Collection',
-        links: [
           { label: 'Shop All Bras', href: '/bras' },
-          { label: 'The Innovation Story', href: '/our-world/atelier' },
-          { label: 'Our Philosophy', href: '/our-world' },
         ],
       },
     ],

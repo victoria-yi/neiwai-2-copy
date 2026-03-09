@@ -123,6 +123,17 @@ export default function Navbar() {
             >
               Sale
             </Link>
+            <Link
+              href="/our-world"
+              onMouseEnter={() => setHoveredMenu(null)}
+              className={`font-body text-[14px] font-normal tracking-wide transition-colors duration-300 hover:text-accent ${textColor} ${
+                pathname.startsWith('/our-world')
+                  ? 'relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[1px] after:bg-accent'
+                  : ''
+              }`}
+            >
+              About
+            </Link>
           </div>
 
           {/* Mobile Hamburger */}
@@ -146,19 +157,6 @@ export default function Navbar() {
 
           {/* Right Nav */}
           <div className="flex items-center gap-6 lg:gap-8 flex-1 justify-end">
-            {/* Our World — Desktop only */}
-            <Link
-              href="/our-world"
-              onMouseEnter={() => setHoveredMenu(null)}
-              className={`hidden lg:inline-block font-body text-[14px] font-normal tracking-wide transition-colors duration-300 hover:text-accent ${textColor} ${
-                pathname.startsWith('/our-world')
-                  ? 'relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[1px] after:bg-accent'
-                  : ''
-              }`}
-            >
-              Our World
-            </Link>
-
             {/* Search */}
             <button
               onMouseEnter={() => setHoveredMenu(null)}
