@@ -12,23 +12,51 @@ interface ProductGalleryProps {
 
 export default function ProductGallery({ product, selectedColor }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Thumbnails and main image both use product.images — clicking a thumbnail shows that image
   const thumbnails = product.images;
   const mainImageSrc = product.images[activeIndex] ?? product.images[0];
 
-  // Scroll active thumbnail into view
+  const updateScrollState = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanScrollLeft(scrollLeft > 0);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 1);
+  };
+
+  // Start with strip scrolled to the left so first thumbnails are visible; sync scroll state
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollLeft = 0;
+    const onScroll = () => updateScrollState();
+    el.addEventListener('scroll', onScroll);
+    const raf = requestAnimationFrame(() => {
+      updateScrollState();
+    });
+    return () => {
+      el.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [product.images.length]);
+
+  // Scroll active thumbnail into view (keep it visible when changing selection)
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
     const thumb = el.querySelector(`[data-thumb-index="${activeIndex}"]`);
-    thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
   }, [activeIndex]);
 
   const scrollThumbnails = (direction: 'left' | 'right') => {
     const el = scrollRef.current;
     if (!el) return;
+    if (direction === 'left' && !canScrollLeft) return;
+    if (direction === 'right' && !canScrollRight) return;
     const scrollAmount = 88; // thumb width + gap
     el.scrollBy({ left: direction === 'left' ? -scrollAmount : scrollAmount, behavior: 'smooth' });
   };
@@ -63,17 +91,18 @@ export default function ProductGallery({ product, selectedColor }: ProductGaller
         <button
           type="button"
           onClick={() => scrollThumbnails('left')}
+          disabled={!canScrollLeft}
           className="flex-shrink-0 w-8 h-8 flex items-center justify-center text-ink hover:text-accent transition-colors duration-300 disabled:opacity-30 disabled:cursor-not-allowed"
           aria-label="Scroll thumbnails left"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
             <path d="M12 16l-6-6 6-6" />
           </svg>
         </button>
 
         <div
           ref={scrollRef}
-          className="flex-1 overflow-x-auto overflow-y-hidden scroll-smooth scrollbar-hide flex gap-3 py-1"
+          className="flex-1 min-w-0 overflow-x-auto overflow-y-hidden scroll-smooth scrollbar-hide flex justify-start gap-3 py-1"
         >
           {thumbnails.map((img, index) => (
             <button
@@ -101,10 +130,11 @@ export default function ProductGallery({ product, selectedColor }: ProductGaller
         <button
           type="button"
           onClick={() => scrollThumbnails('right')}
+          disabled={!canScrollRight}
           className="flex-shrink-0 w-8 h-8 flex items-center justify-center text-ink hover:text-accent transition-colors duration-300 disabled:opacity-30 disabled:cursor-not-allowed"
           aria-label="Scroll thumbnails right"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
             <path d="M8 4l6 6-6 6" />
           </svg>
         </button>

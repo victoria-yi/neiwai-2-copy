@@ -38,7 +38,12 @@ export default function MegaMenu({ menuKey, onClose, onMouseEnter }: MegaMenuPro
                     <Link
                       href={link.href}
                       onClick={onClose}
-                      className="font-body text-[14px] text-ink hover:text-accent transition-colors duration-300"
+                      className={`font-body text-[14px] transition-colors duration-300 ${
+                        link.label === 'Shop All Bras'
+                          ? 'hover:opacity-80'
+                          : 'text-ink hover:text-accent'
+                      }`}
+                      {...(link.label === 'Shop All Bras' && { style: { color: '#C25835' } })}
                     >
                       {link.label}
                     </Link>

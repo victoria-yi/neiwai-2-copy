@@ -7,6 +7,8 @@ import Testimonial from '@/components/home/Testimonial';
 import InTheWorld from '@/components/home/InTheWorld';
 import Newsletter from '@/components/home/Newsletter';
 
+export const dynamic = 'force-dynamic';
+
 export default function HomePage() {
   return (
     <>
