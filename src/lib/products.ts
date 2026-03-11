@@ -1284,7 +1284,7 @@ export const leggingsProducts: Product[] = [
         number: '02',
         headline: 'Double-Layer Waistband',
         description: 'High-waist panel holds flat with no rolling at the waistband — stays in position through movement and wear.',
-        image: '/images/Barelyzero%20flow%20leggings/2.jpg',
+        image: '/images/Barelyzero%20flow%20leggings/1legging2leggingpantone_4575_cp_4102_c_0orvk25qm6pn6aaw57ah.png',
         icon: 'anchor',
         imageObjectPosition: 'center 10%',
       },
